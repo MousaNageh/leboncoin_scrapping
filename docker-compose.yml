@@ -1,0 +1,11 @@
+services:
+  leboncoin_scrapper:
+    build: .
+    image: leboncoin_scrapper:latest
+    env_file: .env
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/app
+      - ./jobdir:/app/jobdir
+      - ./data:/app/data
+    command: ["scrapy", "crawl", "agents"]

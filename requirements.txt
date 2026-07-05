@@ -1,0 +1,4 @@
+Scrapy==2.16.0
+scrapy-impersonate==1.7.0 # browser TLS fingerprint (talks to ScrapingBee proxy)
+pymongo[srv]==4.10.1
+python-dotenv==1.0.1

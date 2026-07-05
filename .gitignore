@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Scrapy
+.scrapy/
+*.log
+jobdir/
+httpcache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data dumps
+*.jl
+*.jsonl
+data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
