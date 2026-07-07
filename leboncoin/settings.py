@@ -83,12 +83,22 @@ MAX_AGENTS = int(os.getenv("MAX_AGENTS", "50000"))
 # when false, only the directory-card overview is saved (no detail requests).
 FETCH_DETAILS = os.getenv("FETCH_DETAILS", "true").lower() in ("1", "true", "yes")
 
-# --- ScrapingBee proxy (required) -------------------------------------------
+# --- ScrapingBee proxy (required by the `agents` spider) --------------------
 # Every request is routed through ScrapingBee, which supplies the residential IP,
 # browser fingerprint and DataDome handling. SCRAPINGBEE_API_KEY is mandatory.
 SCRAPINGBEE_API_KEY = os.getenv("SCRAPINGBEE_API_KEY", "")
 # Proxy params (empty -> ScrapingBeeMiddleware.DEFAULT_PARAMS).
 SCRAPINGBEE_PARAMS = os.getenv("SCRAPINGBEE_PARAMS", "")
+
+# --- No-proxy spider: `scrapy crawl agents_without_proxy` -------------------
+# The direct spider skips ScrapingBee and hits leboncoin from your own IP, so
+# DataDome must be satisfied with a session captured from a real browser:
+#   LBC_BUILD_ID    Next.js buildId (__NEXT_DATA__.buildId)
+#   LBC_DATADOME    the `datadome` cookie value from that same session
+#   LBC_USER_AGENT  the browser UA that obtained the cookie (DataDome binds to it)
+LBC_BUILD_ID = os.getenv("LBC_BUILD_ID", "")
+LBC_DATADOME = os.getenv("LBC_DATADOME", "")
+LBC_USER_AGENT = os.getenv("LBC_USER_AGENT", "")
 
 # ---------------------------------------------------------------------------
 # Logging: keep console output (Scrapy's default) AND persist to a rotating
